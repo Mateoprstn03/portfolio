@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shawn Preston Portfolio</title>
+<meta name="description" content="Shawn M. Preston: Salesforce administrator and IT support specialist in the Washington, DC area. Projects in Salesforce, Python, PowerShell and SQL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-professional: a hiring manager should scan it in 30 seconds
+   IDEA a medicine-box label: clean ruled rectangles, one strong green block, facts printed plainly
+   PICTURE a live Salesforce ticket record from the Help Desk project, with its flow path
+   COLOUR white, emerald #00a86b block, pale pink #ffd6e0 block, black; night #04140d
+   TYPE Schibsted Grotesk 800 for titles, Schibsted Grotesk for text
+   LAYOUT laptop: title block left, ticket record right inside the green band; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0b0b,#eef5f1);--mute:light-dark(#4a4f4c,#a9bdb3);--em:light-dark(#00a86b,#00a86b);--emd:light-dark(#007a4e,#3fd69a);--pink:light-dark(#ffd6e0,#3a1f27);--card:light-dark(#fff,#0b2219);--line:light-dark(#0b0b0b,#2f5546);--soft:light-dark(#f3f7f5,#0a1d16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:22px;letter-spacing:-.01em}
+a{color:inherit}p{margin:0 0 12px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--ink);font-weight:700;text-decoration:none;background:var(--bg);color:var(--ink)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--emd);outline-offset:3px}
+pre{overflow-x:auto}code{font:14px/1.5 ui-monospace,"Cascadia Mono",Consolas,monospace}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink)}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:12px max(5vw,16px)}
+.nav b{font-size:18px;margin-right:auto}
+.nav a{text-decoration:none;font-weight:500;padding:6px 0}
+.nav a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:600px){.nav .wrap{gap:4px 16px}.nav b{width:100%}}
+</style>
+<nav class="nav" aria-label="Main"><div class="wrap">
+  <b>Shawn M. Preston</b>
+  <a href="#projects">Projects</a>
+  <a href="#kb">Knowledge base</a>
+  <a href="#experience">Experience</a>
+  <a href="#skills">Skills</a>
+  <a href="#contact">Contact</a>
+</div></nav>
+
+<style>
+.hero{background:var(--em);color:#04140d}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5vw,56px)}
+.hero .lede{font-size:18px;max-width:34em;margin:18px 0 24px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px}
+.hero .btn{border-color:#04140d;background:transparent;color:#04140d}
+.hero .btn:hover,.hero .btn.solid{background:#04140d;color:#fff}
+.hero .btn.solid:hover{background:#fff;color:#04140d}
+.rec{background:#fff;color:#0b0b0b;border:2px solid #04140d;box-shadow:10px 10px 0 #04140d}
+.rec-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px 18px;border-bottom:2px solid #04140d}
+.rec-h small{display:block;color:#4a4f4c;font-size:13px}
+.rec-h strong{font-size:22px}
+.pill{background:#e4002b;color:#fff;font-weight:700;font-size:13px;padding:4px 10px;white-space:nowrap}
+.rec dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+.rec dl div{padding:12px 18px;border-bottom:1px solid #d7dcd9;border-right:1px solid #d7dcd9}
+.rec dl div:nth-child(3n){border-right:0}
+.rec dt{font-size:13px;color:#4a4f4c}.rec dd{margin:0;font-weight:700;white-space:nowrap}
+.rec .due{color:#b3001f}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:14px 18px;background:#ffd6e0}
+.flow span{background:#fff;border:1.5px solid #04140d;padding:4px 10px;font-size:14px;font-weight:500}
+.flow i{font-style:normal;font-weight:700}
+.flow .on{background:#04140d;color:#fff}
+.cap{font-size:13px;margin-top:12px;color:#04140d}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.rec dl{grid-template-columns:repeat(2,minmax(0,1fr))}.rec dl div:nth-child(3n){border-right:1px solid #d7dcd9}.rec dl div:nth-child(2n){border-right:0}}
+</style>
+<header class="hero band"><div class="wrap">
+  <div>
+    <h1>Salesforce admin and IT support specialist</h1>
+    <p class="lede">I set up Salesforce, automate the repetitive stuff, and help people get back to work when tech gets in the way. Four years in IT support, based in the DC area.</p>
+    <div class="ctas">
+      <a class="btn solid" href="#projects">See my projects</a>
+      <a class="btn" href="Shawn-Preston-Resume.pdf">Download resume</a>
+    </div>
+  </div>
+  <figure style="margin:0">
+    <div class="rec" aria-label="Example ticket record from the Salesforce Help Desk app">
+      <div class="rec-h"><div><small>Ticket</small><strong>TKT-0042</strong><small>VPN connected but file shares unreachable</small></div><span class="pill">Critical</span></div>
+      <dl>
+        <div><dt>Status</dt><dd>In Progress</dd></div>
+        <div><dt>Category</dt><dd>Network</dd></div>
+        <div><dt>Escalated</dt><dd>Yes</dd></div>
+        <div><dt>Opened</dt><dd>9:05 AM</dd></div>
+        <div><dt>SLA due</dt><dd class="due">1:05 PM</dd></div>
+        <div><dt>Owner</dt><dd>Help Desk</dd></div>
+      </dl>
+      <div class="flow" aria-label="Flow path">
+        <span class="on">Set SLA due</span><i>→</i><span class="on">Is critical?</span><i>→</i><span class="on">Escalate</span><i>→</i><span>Stamp resolved</span>
+      </div>
+    </div>
+    <figcaption class="cap">A ticket from my Salesforce Help Desk app. The record-triggered flow set the 4-hour SLA and escalated it automatically. Sample record.</figcaption>
+  </figure>
+</div></header>
+
+<style>
+.facts{border-bottom:2px solid var(--ink)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.facts div{padding:22px max(2vw,12px);border-right:2px solid var(--ink)}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font-size:clamp(32px,4vw,44px);font-weight:800;line-height:1}
+.facts span{color:var(--mute);font-size:15px}
+@media(max-width:700px){.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:2px solid var(--ink)}}
+</style>
+<section class="facts" aria-label="Results at AT&T"><div class="wrap">
+  <div><b>35%</b><span>team productivity gain from a Salesforce rollout I led</span></div>
+  <div><b>25%</b><span>faster ticket resolution from knowledge base articles I wrote</span></div>
+  <div><b>98%</b><span>customer satisfaction rating</span></div>
+  <div><b>100+</b><span>users supported with patching and deployments</span></div>
+</div></section>
+
+<style>
+.proj-intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:28px}
+.proj-intro p{max-width:36em;color:var(--mute);margin:0}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border:2px solid var(--ink);margin-bottom:24px;background:var(--card)}
+.proj>div{padding:clamp(18px,2.5vw,32px)}
+.proj .side{background:var(--soft);border-left:2px solid var(--ink)}
+.proj .tag{display:inline-block;background:var(--pink);color:var(--ink);font-size:14px;font-weight:700;padding:3px 10px;margin-bottom:12px}
+.proj h3{margin-bottom:12px}
+.proj ul{padding-left:20px;margin:0 0 16px}.proj li{margin-bottom:6px}
+.proj .links{display:flex;flex-wrap:wrap;gap:8px}
+.proj .links a{font-weight:700;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:2px solid var(--ink);text-decoration:none}
+.proj .links a:hover{background:var(--ink);color:var(--bg)}
+.code{position:relative;background:#04140d;color:#d6f5e6;border:2px solid var(--ink)}
+.code pre{margin:0;padding:16px}
+.code button{position:absolute;top:8px;right:8px;min-height:36px;padding:0 12px;font:700 13px "Schibsted Grotesk",sans-serif;background:#00a86b;color:#04140d;border:0;cursor:pointer}
+.side h4{margin:0 0 10px;font-size:16px}
+.bars{display:grid;gap:10px;margin-bottom:6px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:22px;background:var(--em)}
+.bar .t{background:light-dark(#dfe7e3,#183a2d)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--mute)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{border-bottom:2px solid var(--ink)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:860px){.proj{grid-template-columns:minmax(0,1fr)}.proj .side{border-left:0;border-top:2px solid var(--ink)}}
+</style>
+<section id="projects" class="band"><div class="wrap">
+  <div class="proj-intro">
+    <h2>Projects</h2>
+    <p>Side projects I built to show the kind of work I do day to day. The code for each one is linked, and all the sample data is made up.</p>
+  </div>
+
+  <article class="proj" id="salesforce">
+    <div>
+      <span class="tag">Salesforce · Flow · Security</span>
+      <h3>Salesforce IT Help Desk App</h3>
+      <p>An internal help desk needed tickets that set their own deadlines, flag urgent issues, and can't be closed without notes on the fix. I built it with clicks, not code, and stored it as Salesforce DX source so it deploys to any org.</p>
+      <ul>
+        <li>Custom <b>Ticket</b> object with auto-numbering, field history and private sharing</li>
+        <li>Before-save <b>record-triggered Flow</b>: SLA due date from priority, auto-escalation for Critical, resolved timestamp</li>
+        <li><b>Validation rules</b> that require a category before work starts and resolution notes before closing</li>
+        <li>Least-privilege <b>permission set</b>: agents can't delete tickets or edit automation-owned fields</li>
+        <li><b>Formula fields</b> and list views for overdue and escalated tickets</li>
+      </ul>
+      <div class="links"><a href="projects/salesforce-helpdesk/README.md">Read the write-up</a><a href="projects/salesforce-helpdesk/force-app/main/default/flows/Ticket_SLA_and_Escalation.flow-meta.xml">View the flow</a></div>
+    </div>
+    <div class="side">
+      <h4>SLA rules the flow applies</h4>
+      <div class="tbl"><table>
+        <thead><tr><th>Priority</th><th>SLA</th><th>Escalated</th></tr></thead>
+        <tbody>
+          <tr><td>Critical</td><td>4 hours</td><td>Yes</td></tr>
+          <tr><td>High</td><td>8 hours</td><td>No</td></tr>
+          <tr><td>Medium</td><td>24 hours</td><td>No</td></tr>
+          <tr><td>Low</td><td>72 hours</td><td>No</td></tr>
+        </tbody>
+      </table></div>
+      <h4 style="margin-top:20px">Validation rule: notes required to close</h4>
+      <div class="code"><button type="button" data-copy>Copy</button><pre><code>AND(
+  OR(ISPICKVAL(Status__c, "Resolved"),
+     ISPICKVAL(Status__c, "Closed")),
+  ISBLANK(Resolution_Notes__c)
+)</code></pre></div>
+    </div>
+  </article>
+
+  <article class="proj" id="analytics">
+    <div>
+      <span class="tag">Python · Reporting</span>
+      <h3>Help Desk Ticket Analytics</h3>
+      <p>Service desk leads need to know where time goes. This command-line tool turns any ticket export into a report on resolution time, SLA compliance, category volume, technician workload, and how much knowledge base articles speed things up.</p>
+      <ul>
+        <li>Handles messy exports: bad rows are skipped and reported, not fatal</li>
+        <li>Writes a Markdown report ready to paste into a wiki or email</li>
+        <li>Unit tests cover parsing, open tickets, SLA math and KB impact</li>
+        <li>Standard library only, so it runs on locked-down machines</li>
+      </ul>
+      <div class="links"><a href="projects/ticket-analytics/README.md">Read the write-up</a><a href="projects/ticket-analytics/ticket_report.py">View the code</a><a href="projects/ticket-analytics/sample-report.md">Sample report</a></div>
+    </div>
+    <div class="side">
+      <h4>Met SLA, by priority (240 sample tickets)</h4>
+      <div class="bars" id="sla"></div>
+      <p class="note">Overall 79% within SLA. Median resolution was 7.5 h with a KB article vs 10.8 h without, 31% faster. Output of the tool on fictional sample data.</p>
+      <div class="code"><button type="button" data-copy>Copy</button><pre><code>python ticket_report.py sample-data/tickets.csv \
+  --markdown report.md</code></pre></div>
+    </div>
+  </article>
+
+  <article class="proj" id="powershell">
+    <div>
+      <span class="tag">PowerShell · Windows · Compliance</span>
+      <h3>Windows Patch Compliance Audit</h3>
+      <p>Patching 100+ machines means knowing which ones are behind before an auditor does. This read-only script checks each computer's newest update, days since patching and pending reboots, then exports a compliance report.</p>
+      <ul>
+        <li>Statuses: Compliant, Reboot Required, Non-Compliant, Unreachable</li>
+        <li>Audits one machine or a whole list over PowerShell Remoting</li>
+        <li>One unreachable host never stops the run; its error is logged</li>
+        <li>Read-only by design, so it's safe on production endpoints</li>
+      </ul>
+      <div class="links"><a href="projects/patch-audit/README.md">Read the write-up</a><a href="projects/patch-audit/Invoke-PatchAudit.ps1">View the script</a></div>
+    </div>
+    <div class="side">
+      <h4>Run it</h4>
+      <div class="code"><button type="button" data-copy>Copy</button><pre><code>.\Invoke-PatchAudit.ps1 `
+  -ComputerListPath .\computers.txt `
+  -MaxDaysSincePatch 14 -Verbose</code></pre></div>
+      <h4 style="margin-top:20px">How each machine is rated</h4>
+      <div class="tbl"><table>
+        <thead><tr><th>Status</th><th>Rule</th></tr></thead>
+        <tbody>
+          <tr><td>Compliant</td><td>Patched within the window, no reboot pending</td></tr>
+          <tr><td>Reboot Required</td><td>Patched, but waiting on a restart</td></tr>
+          <tr><td>Non-Compliant</td><td>No update within the window</td></tr>
+          <tr><td>Unreachable</td><td>Remoting failed; error recorded</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </article>
+
+  <article class="proj" id="sql">
+    <div>
+      <span class="tag">SQL Server · SQLite · Data modeling</span>
+      <h3>IT Knowledge Base Database</h3>
+      <p>Which help articles actually resolve tickets, and which topics have none? I designed a normalized schema that links KB articles to tickets, then wrote the reports a service desk lead would ask for.</p>
+      <ul>
+        <li>Five tables with foreign keys, check constraints and indexes</li>
+        <li>Reports: article usage, resolution impact, content gaps, stale articles, top authors</li>
+        <li>Window functions for ranking; portable across SQL Server and SQLite</li>
+      </ul>
+      <div class="links"><a href="projects/kb-database/README.md">Read the write-up</a><a href="projects/kb-database/schema.sql">Schema</a><a href="projects/kb-database/reports.sql">Reports</a></div>
+    </div>
+    <div class="side">
+      <h4>Average minutes to resolve, with vs without a KB article</h4>
+      <div class="tbl"><table>
+        <thead><tr><th>Category</th><th class="n">With KB</th><th class="n">Without</th></tr></thead>
+        <tbody id="kbt"></tbody>
+      </table></div>
+      <p class="note" style="margin-top:8px">Query 2 run against the fictional seed data.</p>
+    </div>
+  </article>
+</div></section>
+
+<style>
+.kb{background:var(--pink)}
+.kb .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(20px,4vw,48px)}
+.kb p.lead{margin-top:14px}
+details{border:2px solid var(--ink);background:var(--card);margin-bottom:12px}
+summary{cursor:pointer;padding:14px 18px;font-weight:700;font-size:18px;min-height:44px}
+details>div{padding:0 18px 16px;border-top:1px solid var(--line)}
+details h5{font-size:15px;margin:14px 0 6px}
+details ol,details ul{margin:0;padding-left:22px}
+details li{margin-bottom:4px}
+@media(max-width:800px){.kb .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="kb" class="kb band"><div class="wrap">
+  <div>
+    <h2>Knowledge base samples</h2>
+    <p class="lead">At AT&amp;T, the troubleshooting articles I wrote cut ticket resolution time by 25%. Here are a few new ones in the same style: what you'll see, what to check first, how to fix it, and when to hand it off.</p>
+    <a class="btn" href="projects/kb-articles/README.md">All articles</a>
+  </div>
+  <div>
+    <details open>
+      <summary>VPN connects but internal sites won't load</summary>
+      <div>
+        <h5>Symptoms</h5><p>VPN shows Connected, but intranet sites and file shares time out.</p>
+        <h5>Resolution</h5>
+        <ol><li>Disconnect, wait 10 seconds, reconnect.</li><li>Run <code>ipconfig /flushdns</code>, then confirm the VPN adapter lists the corporate DNS servers.</li><li>Check for a home network using the same IP range as the office network.</li><li>Last resort: <code>netsh winsock reset</code> and reboot.</li></ol>
+        <h5>Escalate if</h5><p>Several users report it at once, or the VPN adapter gets no DNS servers.</p>
+      </div>
+    </details>
+    <details>
+      <summary>User locked out of Active Directory</summary>
+      <div>
+        <h5>First</h5><p>Verify the caller's identity with the approved process before changing anything.</p>
+        <h5>Resolution</h5>
+        <ol><li><code>Unlock-ADAccount -Identity &lt;username&gt;</code>, or Account tab → Unlock account.</li><li>Reset the password if needed and require a change at next sign-in.</li><li>If it relocks, look for old passwords on phones, saved credentials, stale RDP sessions; Event ID 4740 shows the source computer.</li></ol>
+        <h5>Escalate if</h5><p>The source is a server or service account, or several accounts lock at once (notify Security).</p>
+      </div>
+    </details>
+    <details>
+      <summary>Windows print queue stuck</summary>
+      <div>
+        <h5>Resolution</h5>
+        <ol><li>Restart the printer and confirm it shows Ready.</li><li>Stop the Spooler service, clear <code>System32\spool\PRINTERS</code>, start it again.</li><li>Print a test page; if it fails, remove and re-add the printer.</li></ol>
+        <h5>Escalate if</h5><p>The spooler keeps stopping (likely a bad driver) or every user on that printer is affected.</p>
+      </div>
+    </details>
+  </div>
+</div></section>
+
+<style>
+.xp .wrap>h2{margin-bottom:24px}
+.job{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 32px;padding:22px 0;border-top:2px solid var(--ink)}
+.job .when{color:var(--mute)}
+.job .when b{display:block;color:var(--ink);font-size:18px}
+.job h3{font-size:20px;margin-bottom:8px}
+.job ul{margin:0;padding-left:20px}.job li{margin-bottom:4px}
+@media(max-width:700px){.job{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="experience" class="xp band"><div class="wrap">
+  <h2>Experience</h2>
+  <div class="job">
+    <div class="when"><b>AT&amp;T</b>Sept 2022 to present<br>Honolulu, HI</div>
+    <div><h3>Digital Information Technology Support and Sales Specialist</h3>
+      <ul><li>Led our team's Salesforce rollout and connected it to the systems we already used, which helped us get 35% more done</li><li>Help customers solve hardware, software and network problems, with a 98% satisfaction rating</li><li>Handle software rollouts, updates and patching for 100+ users</li><li>Write troubleshooting guides and knowledge base articles that cut resolution time by 25%</li></ul></div>
+  </div>
+  <div class="job">
+    <div class="when"><b>Hawaii Trade Team</b>Apr 2020 to Sept 2022<br>Honolulu, HI</div>
+    <div><h3>Technology Specialist and Business Developer</h3>
+      <ul><li>Trained and supported the team on MetaTrader and our analysis tools</li><li>Built and ran our WordPress sites, including the databases behind them</li><li>Wrote Python and JavaScript scripts that automated our reporting</li></ul></div>
+  </div>
+  <div class="job">
+    <div class="when"><b>Phenomenal One Press</b>May 2018 to Jan 2019<br>Honolulu, HI</div>
+    <div><h3>IT Support Intern</h3>
+      <ul><li>Built and maintained the company website (JavaScript, WordPress, SQL Server)</li><li>Installed and configured SQL Server and Oracle databases</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.sk{background:var(--soft);border-top:2px solid var(--ink)}
+.sk .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.sk h2{grid-column:1/-1}
+.box{border:2px solid var(--ink);background:var(--card);padding:20px}
+.box h3{font-size:18px;margin-bottom:10px}
+.box ul{list-style:none;margin:0;padding:0}
+.box li{padding:6px 0;border-bottom:1px solid var(--line)}
+.box li:last-child{border-bottom:0}
+.box .now{display:inline-block;background:var(--pink);font-size:13px;font-weight:700;padding:1px 8px;margin-left:6px}
+@media(max-width:860px){.sk .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="skills" class="sk band"><div class="wrap">
+  <h2>Skills and credentials</h2>
+  <div class="box"><h3>Salesforce and support</h3><ul><li>Salesforce administration: objects, Flow, validation rules, permission sets, reports</li><li>ServiceNow, Active Directory, MS Exchange</li><li>Windows 10/11 and Windows Server, Linux (Ubuntu, CentOS), macOS, AWS</li><li>Networking: TCP/IP, DNS, DHCP, VPN, routers and switches</li></ul></div>
+  <div class="box"><h3>Code and data</h3><ul><li>Python, PowerShell, JavaScript, HTML/CSS, Java</li><li>SQL Server, Oracle, MySQL</li><li>WordPress</li><li>Documentation and user training</li></ul></div>
+  <div class="box"><h3>Credentials</h3><ul><li>B.S. Information Systems, University of Maryland Global Campus (3.45 GPA)</li><li>Private Glider Pilot License</li><li>CompTIA Security+<span class="now">studying</span></li></ul></div>
+</div></section>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.about p{font-size:17px}
+@media(max-width:800px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="about band"><div class="wrap">
+  <h2>About me</h2>
+  <div>
+    <p>I started taking college classes at UCLA when I was 14, then finished my B.S. in Information Systems at the University of Maryland Global Campus. Since then I've worked the help desk, built websites and databases, and led a Salesforce rollout. What I like most is taking a system that confuses people and making it easy to use.</p>
+    <p>When I'm not at a keyboard, I'm usually up in a glider. I've had my pilot license since 2021.</p>
+  </div>
+</div></section>
+
+<style>
+.foot{background:#04140d;color:#eef5f1}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.foot h2{color:#fff}
+.foot p{color:#a9bdb3;margin:10px 0 0}
+.foot .btn{border-color:#00a86b;background:#00a86b;color:#04140d}
+.foot .btn:hover{background:#fff;border-color:#fff}
+.foot .mail{font-size:clamp(18px,2.4vw,24px);font-weight:700;color:#fff;overflow-wrap:anywhere}
+</style>
+<footer id="contact" class="foot band"><div class="wrap">
+  <div>
+    <h2>Let's talk</h2>
+    <p>I'm looking for Salesforce admin, systems admin and IT support roles in DC, Northern Virginia and Maryland. If you're hiring, or just want to talk shop, send me a note.</p>
+    <p class="mail">prstn_shawn@outlook.com</p>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px">
+    <a class="btn" href="mailto:prstn_shawn@outlook.com">Email me</a>
+    <a class="btn" href="Shawn-Preston-Resume.pdf">Resume (PDF)</a>
+  </div>
+</div></footer>
+
+<script>
+{
+  const sla = [["Critical", 45.5], ["High", 72.5], ["Medium", 77.4], ["Low", 97.9]];
+  const kb = [["Account Access", 365, 522], ["Email", 248, 496], ["Hardware", 233, 492], ["Network", 289, 399], ["Printer", 367, 536], ["Software", 252, 686]];
+  const slaEl = document.getElementById("sla");
+  slaEl.innerHTML = sla.map(([p, v]) =>
+    `<div class="bar"><span>${p}</span><span class="t"><i style="width:${v}%"></i></span><b>${Math.round(v)}%</b></div>`).join("");
+  document.getElementById("kbt").innerHTML = kb.map(([c, w, wo]) =>
+    `<tr><td>${c}</td><td class="n">${w}</td><td class="n">${wo}</td></tr>`).join("");
+  document.querySelectorAll("[data-copy]").forEach(btn => btn.addEventListener("click", async () => {
+    const text = btn.nextElementSibling.textContent;
+    try { await navigator.clipboard.writeText(text); btn.textContent = "Copied"; }
+    catch (e) { btn.textContent = "Select and copy"; }
+    setTimeout(() => { btn.textContent = "Copy"; }, 1600);
+  }));
+}
+</script>
+</body>
+</html>

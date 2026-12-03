@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <assignments>
+        <name>Escalate</name>
+        <label>Escalate</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Escalated__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_Resolved</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_SLA_Due</name>
+        <label>Set SLA Due</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.SLA_Due__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>SlaDueDate</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_Critical</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Stamp_Resolved_At</name>
+        <label>Stamp Resolved At</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Resolved_At__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>CurrentDateTime</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>Check_Critical</name>
+        <label>Is Critical?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Check_Resolved</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Critical</defaultConnectorLabel>
+        <rules>
+            <name>Critical</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Priority__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Critical</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Escalate</targetReference>
+            </connector>
+            <label>Critical</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Resolved</name>
+        <label>Just Resolved?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Still Open</defaultConnectorLabel>
+        <rules>
+            <name>Newly_Resolved</name>
+            <conditionLogic>(1 OR 2) AND 3</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Resolved</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Closed</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Resolved_At__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Stamp_Resolved_At</targetReference>
+            </connector>
+            <label>Newly Resolved</label>
+        </rules>
+    </decisions>
+    <description>Before-save flow on Ticket: sets the SLA due date from priority (Critical 4h, High 8h, Medium 24h, Low 72h), escalates Critical tickets, and stamps Resolved At the first time a ticket is Resolved or Closed.</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Current date and time.</description>
+        <name>CurrentDateTime</name>
+        <dataType>DateTime</dataType>
+        <expression>NOW()</expression>
+    </formulas>
+    <formulas>
+        <description>Created date (or now, on insert) plus the SLA window for the ticket's priority. DateTime + number of days, so hours are divided by 24.</description>
+        <name>SlaDueDate</name>
+        <dataType>DateTime</dataType>
+        <expression>BLANKVALUE({!$Record.CreatedDate}, NOW()) + CASE(TEXT({!$Record.Priority__c}), &quot;Critical&quot;, 4, &quot;High&quot;, 8, &quot;Medium&quot;, 24, 72) / 24</expression>
+    </formulas>
+    <interviewLabel>Ticket SLA and Escalation {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Ticket SLA and Escalation</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Set_SLA_Due</targetReference>
+        </connector>
+        <object>Ticket__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

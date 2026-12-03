@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Category_Required_To_Work</fullName>
+    <active>true</active>
+    <description>Tickets must be categorized before work starts, so reporting by category stays accurate.</description>
+    <errorConditionFormula>AND(NOT(ISPICKVAL(Status__c, "New")), ISBLANK(TEXT(Category__c)))</errorConditionFormula>
+    <errorDisplayField>Category__c</errorDisplayField>
+    <errorMessage>Choose a category before moving the ticket out of New.</errorMessage>
+</ValidationRule>

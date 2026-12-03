@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SLA_Due__c</fullName>
+    <inlineHelpText>Set automatically from priority: Critical 4h, High 8h, Medium 24h, Low 72h.</inlineHelpText>
+    <label>SLA Due</label>
+    <type>DateTime</type>
+</CustomField>
