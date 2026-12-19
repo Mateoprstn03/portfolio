@@ -366,14 +366,18 @@ details li{margin-bottom:4px}
 <style>
 .about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
 .about p{font-size:17px}
+.glider{margin:0;border:2px solid var(--ink);max-width:460px;justify-self:end}
+@media(max-width:800px){.glider{justify-self:start}}
+.glider img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 35%}
+.glider figcaption{font-size:13px;color:var(--mute);padding:8px 10px;border-top:2px solid var(--ink)}
 @media(max-width:800px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="about band"><div class="wrap">
-  <h2>About me</h2>
   <div>
-    <p>I started taking college classes at UCLA when I was 14, then finished my B.S. in Information Systems at the University of Maryland Global Campus. Since then I've worked the help desk, built websites and databases, and led a Salesforce rollout. What I like most is taking a system that confuses people and making it easy to use.</p>
-    <p>When I'm not at a keyboard, I'm usually up in a glider. I've had my pilot license since 2021.</p>
+    <h2>About me</h2>
+    <div style="margin-top:18px"><p>I started taking college classes at UCLA when I was 14, then finished my B.S. in Information Systems at the University of Maryland Global Campus. Since then I've worked the help desk, built websites and databases, and led a Salesforce rollout. What I like most is taking a system that confuses people and making it easy to use.</p><p>When I'm not at a keyboard, I'm usually up in a glider. I've had my pilot license since 2021.</p></div>
   </div>
+  <figure class="glider"><img src="media/glider.jpg" alt="Shawn sitting in the cockpit of his glider on the runway" loading="lazy"><figcaption>Me in my glider.</figcaption></figure>
 </div></section>
 
 <style>
