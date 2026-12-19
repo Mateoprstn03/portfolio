@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
 <style>
 /* VOICE everyday-professional: a hiring manager should scan it in 30 seconds
    IDEA a medicine-box label: clean ruled rectangles, one strong green block, facts printed plainly
@@ -29,6 +30,10 @@ a{color:inherit}p{margin:0 0 12px}
 .btn:hover{background:var(--ink);color:var(--bg)}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--emd);outline-offset:3px}
 pre{overflow-x:auto}code{font:14px/1.5 ui-monospace,"Cascadia Mono",Consolas,monospace}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.proj{transition:transform .3s ease,box-shadow .3s ease}.proj:hover{transform:translateY(-4px);box-shadow:8px 8px 0 var(--em)}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -40,10 +45,11 @@ pre{overflow-x:auto}code{font:14px/1.5 ui-monospace,"Cascadia Mono",Consolas,mon
 .nav b{font-size:18px;margin-right:auto}
 .nav a{text-decoration:none;font-weight:500;padding:6px 0}
 .nav a:hover{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:600px){.nav .wrap{gap:4px 16px}.nav b{width:100%}}
+@media(max-width:600px){.nav .wrap{flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}.nav .wrap::-webkit-scrollbar{display:none}.nav b,.nav a{flex:none}}
 </style>
 <nav class="nav" aria-label="Main"><div class="wrap">
   <b>Shawn M. Preston</b>
+  <a href="#solve">How I work</a>
   <a href="#projects">Projects</a>
   <a href="#kb">Knowledge base</a>
   <a href="#experience">Experience</a>
@@ -53,15 +59,23 @@ pre{overflow-x:auto}code{font:14px/1.5 ui-monospace,"Cascadia Mono",Consolas,mon
 </div></nav>
 
 <style>
-.hero{background:var(--em);color:#04140d}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(36px,5vw,56px)}
-.hero .lede{font-size:18px;max-width:34em;margin:18px 0 24px}
+.hero{position:relative;overflow:hidden;background:#04140d;color:#fff;border-bottom:2px solid var(--ink)}
+.hero video.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#04140d 18%,rgba(4,20,13,.78) 52%,rgba(0,168,107,.35));z-index:1}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center;min-height:min(86svh,760px)}
+.hero .hi{font-size:18px;color:#a9e9cc;margin:0 0 10px}
+.hero h1{font-size:clamp(46px,7vw,88px);line-height:.98;color:#fff}
+.hero .role{font-size:clamp(22px,2.6vw,30px);font-weight:700;margin:18px 0 10px;min-height:1.3em;color:#fff}
+.hero .role span{color:#3fd69a;border-right:3px solid #3fd69a;padding-right:4px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{border-color:transparent}}
+.hero .lede{font-size:18px;max-width:32em;margin:0 0 26px;color:#d6eadf}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:10px}
-.hero .btn{border-color:#04140d;background:transparent;color:#04140d}
-.hero .btn:hover,.hero .btn.solid{background:#04140d;color:#fff}
-.hero .btn.solid:hover{background:#fff;color:#04140d}
-.rec{background:#fff;color:#0b0b0b;border:2px solid #04140d;box-shadow:10px 10px 0 #04140d}
+.hero .btn{border-color:#fff;background:transparent;color:#fff}
+.hero .btn:hover{background:#fff;color:#04140d}
+.hero .btn.solid{background:#00a86b;border-color:#00a86b;color:#04140d}
+.hero .btn.solid:hover{background:#fff;border-color:#fff}
+.rec{background:#fff;color:#0b0b0b;border:2px solid #04140d;box-shadow:10px 10px 0 #00a86b;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
 .rec-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px 18px;border-bottom:2px solid #04140d}
 .rec-h small{display:block;color:#4a4f4c;font-size:13px}
 .rec-h strong{font-size:22px}
@@ -72,55 +86,93 @@ pre{overflow-x:auto}code{font:14px/1.5 ui-monospace,"Cascadia Mono",Consolas,mon
 .rec dt{font-size:13px;color:#4a4f4c}.rec dd{margin:0;font-weight:700;white-space:nowrap}
 .rec .due{color:#b3001f}
 .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:14px 18px;background:#ffd6e0}
-.flow span{background:#fff;border:1.5px solid #04140d;padding:4px 10px;font-size:14px;font-weight:500}
+.flow span{background:#fff;border:1.5px solid #04140d;padding:4px 10px;font-size:14px;font-weight:500;transition:background .3s,color .3s}
 .flow i{font-style:normal;font-weight:700}
 .flow .on{background:#04140d;color:#fff}
-.cap{font-size:13px;margin-top:12px;color:#04140d}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.cap{font-size:13px;margin-top:14px;color:#a9bdb3}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;padding-block:24px}}
 @media(max-width:480px){.rec dl{grid-template-columns:repeat(2,minmax(0,1fr))}.rec dl div:nth-child(3n){border-right:1px solid #d7dcd9}.rec dl div:nth-child(2n){border-right:0}}
 </style>
-<header class="hero band"><div class="wrap">
-  <div>
-    <h1>Salesforce admin and IT support specialist</h1>
-    <p class="lede">I set up Salesforce, automate the repetitive stuff, and help people get back to work when tech gets in the way. Four years in IT support, based in the DC area.</p>
-    <div class="ctas">
-      <a class="btn solid" href="#projects">See my projects</a>
-      <a class="btn" href="Shawn-Preston-Resume.pdf">Download resume</a>
-    </div>
-  </div>
-  <figure style="margin:0">
-    <div class="rec" aria-label="Example ticket record from the Salesforce Help Desk app">
-      <div class="rec-h"><div><small>Ticket</small><strong>TKT-0042</strong><small>VPN connected but file shares unreachable</small></div><span class="pill">Critical</span></div>
-      <dl>
-        <div><dt>Status</dt><dd>In Progress</dd></div>
-        <div><dt>Category</dt><dd>Network</dd></div>
-        <div><dt>Escalated</dt><dd>Yes</dd></div>
-        <div><dt>Opened</dt><dd>9:05 AM</dd></div>
-        <div><dt>SLA due</dt><dd class="due">1:05 PM</dd></div>
-        <div><dt>Owner</dt><dd>Help Desk</dd></div>
-      </dl>
-      <div class="flow" aria-label="Flow path">
-        <span class="on">Set SLA due</span><i>→</i><span class="on">Is critical?</span><i>→</i><span class="on">Escalate</span><i>→</i><span>Stamp resolved</span>
+<header class="hero band">
+  <video class="bg" autoplay muted loop playsinline poster="media/hero-poster.jpg" aria-hidden="true"><source src="media/hero-loop.mp4" type="video/mp4"></video>
+  <div class="wrap">
+    <div>
+      <p class="hi">Hey, I'm</p>
+      <h1>Shawn Preston</h1>
+      <p class="role" aria-live="polite">I'm a <span id="role">Salesforce admin</span></p>
+      <p class="lede">By day I fix systems and make tech easier for the people using it. Off the clock I'm breaking, into music, and making art. Based in the DC area.</p>
+      <div class="ctas">
+        <a class="btn solid" href="#solve">See how I work</a>
+        <a class="btn" href="#breaking">See the creative side</a>
+        <a class="btn" href="Shawn-Preston-Resume.pdf">Resume</a>
       </div>
     </div>
-    <figcaption class="cap">A ticket from my Salesforce Help Desk app. The record-triggered flow set the 4-hour SLA and escalated it automatically. Sample record.</figcaption>
-  </figure>
-</div></header>
+    <figure style="margin:0">
+      <div class="rec" aria-label="Example ticket record from the Salesforce Help Desk app">
+        <div class="rec-h"><div><small>Ticket</small><strong>TKT-0042</strong><small>VPN connected but file shares unreachable</small></div><span class="pill">Critical</span></div>
+        <dl>
+          <div><dt>Status</dt><dd>In Progress</dd></div>
+          <div><dt>Category</dt><dd>Network</dd></div>
+          <div><dt>Escalated</dt><dd>Yes</dd></div>
+          <div><dt>Opened</dt><dd>9:05 AM</dd></div>
+          <div><dt>SLA due</dt><dd class="due">1:05 PM</dd></div>
+          <div><dt>Owner</dt><dd>Help Desk</dd></div>
+        </dl>
+        <div class="flow" id="flow" aria-label="Flow path">
+          <span>Set SLA due</span><i>→</i><span>Is critical?</span><i>→</i><span>Escalate</span><i>→</i><span>Stamp resolved</span>
+        </div>
+      </div>
+      <figcaption class="cap">A ticket from my Salesforce Help Desk app, with its automation running step by step. Sample record.</figcaption>
+    </figure>
+  </div>
+</header>
 
 <style>
-.facts{border-bottom:2px solid var(--ink)}
-.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.facts div{padding:22px max(2vw,12px);border-right:2px solid var(--ink)}
-.facts div:last-child{border-right:0}
-.facts b{display:block;font-size:clamp(32px,4vw,44px);font-weight:800;line-height:1}
-.facts span{color:var(--mute);font-size:15px}
-@media(max-width:700px){.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:2px solid var(--ink)}}
+.marq{background:#00a86b;color:#04140d;border-bottom:2px solid var(--ink);overflow:hidden;white-space:nowrap}
+.marq div{display:inline-flex;gap:28px;padding:14px 0;font-weight:800;font-size:20px;animation:marq 32s linear infinite}
+.marq b{font-weight:800}.marq em{font-style:normal;color:#fff}
+@keyframes marq{to{transform:translateX(-50%)}}
 </style>
-<section class="facts" aria-label="Results at AT&T"><div class="wrap">
-  <div><b>35%</b><span>team productivity gain from a Salesforce rollout I led</span></div>
-  <div><b>25%</b><span>faster ticket resolution from knowledge base articles I wrote</span></div>
-  <div><b>98%</b><span>customer satisfaction rating</span></div>
-  <div><b>100+</b><span>users supported with patching and deployments</span></div>
+<div class="marq" aria-hidden="true"><div id="marq"></div></div>
+
+<style>
+.solve .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:30px}
+.solve .head p{max-width:34em;color:var(--mute);margin:0}
+.track{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.track::before{content:"";position:absolute;left:24px;right:24px;top:24px;height:4px;background:light-dark(#dfe7e3,#183a2d)}
+.track .dot{position:absolute;top:16px;left:24px;width:20px;height:20px;border-radius:50%;background:#e4002b;box-shadow:0 0 0 6px color-mix(in srgb,#e4002b 25%,transparent);animation:travel 9s ease-in-out infinite}
+@keyframes travel{0%,8%{left:24px}92%,100%{left:calc(100% - 44px)}}
+.step{position:relative;padding-top:64px}
+.step .n{position:absolute;top:0;left:0;width:52px;height:52px;display:grid;place-items:center;background:var(--bg);border:3px solid var(--ink);font-weight:800;font-size:20px;border-radius:50%;z-index:1}
+.step h3{font-size:20px;margin-bottom:6px}
+.step p{font-size:15px;color:var(--mute);margin:0}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px;border:2px solid var(--ink)}
+.nums div{padding:20px;border-right:2px solid var(--ink)}
+.nums div:last-child{border-right:0}
+.nums b{display:block;font-size:clamp(34px,4.5vw,52px);font-weight:800;line-height:1;color:var(--emd);font-variant-numeric:tabular-nums}
+.nums span{color:var(--mute);font-size:15px}
+@media(max-width:860px){.track{grid-template-columns:minmax(0,1fr);gap:22px}.track::before{left:24px;right:auto;top:24px;bottom:24px;width:4px;height:auto}.track .dot{left:16px;animation:travelv 9s ease-in-out infinite}.step{padding:0 0 0 72px}
+@keyframes travelv{0%,8%{top:16px}92%,100%{top:calc(100% - 36px)}}
+.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div:nth-child(2){border-right:0}.nums div:nth-child(-n+2){border-bottom:2px solid var(--ink)}}
+</style>
+<section id="solve" class="solve band"><div class="wrap">
+  <div class="head">
+    <h2>How I solve problems</h2>
+    <p>Whether it's a locked-out user or a whole Salesforce rollout, I work the same way. Here's the loop, and what it got us at AT&amp;T.</p>
+  </div>
+  <div class="track"><span class="dot" aria-hidden="true"></span>
+    <div class="step"><span class="n">1</span><h3>Listen</h3><p>Talk with the people who are stuck and find out what they actually need.</p></div>
+    <div class="step"><span class="n">2</span><h3>Dig in</h3><p>Reproduce it and track down the real cause, not just the symptom.</p></div>
+    <div class="step"><span class="n">3</span><h3>Fix it</h3><p>Make the change and test it before it touches anyone's work.</p></div>
+    <div class="step"><span class="n">4</span><h3>Write it down</h3><p>Turn the fix into a guide so the next person solves it faster.</p></div>
+    <div class="step"><span class="n">5</span><h3>Automate</h3><p>Script the repetitive parts with Flow, Python or PowerShell.</p></div>
+  </div>
+  <div class="nums" aria-label="Results at AT&amp;T">
+    <div><b data-count="35" data-suffix="%">35%</b><span>more done after the Salesforce rollout I led</span></div>
+    <div><b data-count="25" data-suffix="%">25%</b><span>faster ticket resolution from my KB articles</span></div>
+    <div><b data-count="98" data-suffix="%">98%</b><span>customer satisfaction rating</span></div>
+    <div><b data-count="100" data-suffix="+">100+</b><span>users kept patched and up to date</span></div>
+  </div>
 </div></section>
 
 <style>
@@ -383,23 +435,30 @@ details li{margin-bottom:4px}
 <style>
 .brk{background:#04140d;color:#eef5f1;border-top:2px solid var(--ink)}
 .brk .top{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:clamp(20px,4vw,56px);align-items:center;margin-bottom:clamp(24px,3vw,40px)}
-.brk h2{color:#fff;font-size:clamp(36px,5vw,56px)}
+.brk h2{color:#fff;font-size:clamp(36px,5vw,56px);margin-bottom:16px}
 .brk .years{display:inline-block;background:#00a86b;color:#04140d;font-weight:800;padding:4px 12px;margin-bottom:16px}
 .brk p{font-size:17px;color:#c9dbd2;max-width:34em}
 .brk video{display:block;width:100%;aspect-ratio:16/9;background:#000;border:2px solid #00a86b}
 .brk .vcap{font-size:13px;color:#a9bdb3;margin-top:8px}
 .gal{columns:3 260px;column-gap:14px}
 .gal figure{margin:0 0 14px;break-inside:avoid;background:#0b2219}
-.gal img{display:block;width:100%;height:auto}
+.gal img{display:block;width:100%;height:auto;transition:transform .5s ease,filter .5s ease;filter:saturate(.9)}
+.gal figure{overflow:hidden}
+.gal figure:hover img{transform:scale(1.05) rotate(-.6deg);filter:saturate(1.15)}
+.tagrow{display:flex;align-items:center;gap:14px;margin-bottom:16px}.tagrow .years{margin:0}
+.eq{display:inline-flex;align-items:flex-end;gap:4px;height:26px}
+.eq i{width:5px;height:100%;background:#ffd6e0;transform-origin:bottom;animation:eq 1.1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.4s;background:#3fd69a}.eq i:nth-child(3){animation-delay:-.8s}.eq i:nth-child(4){animation-delay:-.2s;background:#3fd69a}.eq i:nth-child(5){animation-delay:-.6s}
+@keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
 @media(max-width:800px){.brk .top{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.gal{columns:2 140px;column-gap:10px}.gal figure{margin-bottom:10px}}
 </style>
 <section id="breaking" class="brk band"><div class="wrap">
   <div class="top">
     <div>
-      <span class="years">Breaking since I was 12</span>
-      <h2>Off the clock, I break</h2>
-      <p>I've been breaking since I was 12, and I live for it. Here's a little of what that looks like, on and off the floor.</p>
+      <div class="tagrow"><span class="years">Breaking since I was 12</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+      <h2>Dance, music and art</h2>
+      <p>I've been breaking since I was 12, and I live for it. Music and art are a big part of my life too. They're where I go to create something that's all mine. Here's a little of what that looks like, on and off the floor.</p>
     </div>
     <div>
       <video controls preload="metadata" playsinline poster="media/breaking-poster.jpg">
@@ -454,6 +513,56 @@ details li{margin-bottom:4px}
     `<div class="bar"><span>${p}</span><span class="t"><i style="width:${v}%"></i></span><b>${Math.round(v)}%</b></div>`).join("");
   document.getElementById("kbt").innerHTML = kb.map(([c, w, wo]) =>
     `<tr><td>${c}</td><td class="n">${w}</td><td class="n">${wo}</td></tr>`).join("");
+
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // typed roles
+  const roles = ["Salesforce admin", "problem solver", "IT support specialist", "breaker", "music lover", "artist at heart"];
+  const roleEl = document.getElementById("role");
+  if (!still) {
+    let r = 0, i = roles[0].length, del = true;
+    const tick = () => {
+      const w = roles[r];
+      i += del ? -1 : 1;
+      roleEl.textContent = w.slice(0, i);
+      let wait = del ? 45 : 85;
+      if (!del && i === w.length) { del = true; wait = 1800; }
+      else if (del && i === 0) { del = false; r = (r + 1) % roles.length; wait = 300; }
+      setTimeout(tick, wait);
+    };
+    setTimeout(tick, 2200);
+  }
+  // flow steps light up in order
+  const flow = [...document.querySelectorAll("#flow span")];
+  let fi = 0;
+  const stepFlow = () => { flow.forEach((s, k) => s.classList.toggle("on", k <= fi)); fi = (fi + 1) % (flow.length + 1); };
+  stepFlow(); if (!still) setInterval(stepFlow, 1100); else flow.forEach(s => s.classList.add("on"));
+  // marquee
+  const words = ["Salesforce", "Flow", "Python", "PowerShell", "SQL", "Active Directory", "Breaking", "Music", "Art", "Problem solving", "Gliders"];
+  const run = words.map((w, k) => k % 2 ? `<b>${w}</b>` : `<em>${w}</em>`).join("<span>•</span>");
+  document.getElementById("marq").innerHTML = run + "<span>•</span>" + run + "<span>•</span>";
+  // reveal on scroll + count up
+  const targets = document.querySelectorAll(".solve .head, .step, .nums, .proj, .proj-intro, .kb .wrap>*, .job, .box, .about .wrap>*, .brk .top>*, .gal figure, .xp h2, .sk h2");
+  targets.forEach((el, k) => { el.classList.add("rv"); if (el.matches(".step, .gal figure, .box")) el.style.transitionDelay = (k % 5) * 90 + "ms"; });
+  const countUp = el => {
+    const end = +el.dataset.count, suf = el.dataset.suffix || "", t0 = performance.now();
+    const f = t => { const p = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(end * (1 - (1 - p) ** 3)) + suf; if (p < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("in");
+    if (!still) e.target.querySelectorAll("[data-count]").forEach(countUp);
+    io.unobserve(e.target);
+  }), { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  targets.forEach(el => io.observe(el));
+  let pend = false;
+  addEventListener("scroll", () => {
+    if (pend) return; pend = true;
+    requestAnimationFrame(() => {
+      pend = false;
+      document.querySelectorAll(".rv:not(.in)").forEach(el => { if (el.getBoundingClientRect().top < innerHeight) { el.classList.add("in"); io.unobserve(el); } });
+    });
+  }, { passive: true });
   document.querySelectorAll("[data-copy]").forEach(btn => btn.addEventListener("click", async () => {
     const text = btn.nextElementSibling.textContent;
     try { await navigator.clipboard.writeText(text); btn.textContent = "Copied"; }
